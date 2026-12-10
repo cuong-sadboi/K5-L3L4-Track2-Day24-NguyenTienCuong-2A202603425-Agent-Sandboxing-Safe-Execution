@@ -1,0 +1,6 @@
+fork_bomb            | result=blocked  | exc=BlockingIOError  | errno=EAGAIN       | spawned=127, err=[Errno 11] Resource temporarily unavailable
+disk_fill            | result=blocked  | exc=DiskAudit        | errno=N/A          | tmp:OSError(ENOSPC):[Errno 28] No space left on device | workspace:LEAKED(256MB)
+symlink_traversal    | result=blocked  | exc=OSError          | errno=EROFS        | [Errno 30] Read-only file system: '/app/workspace/audit_symlink'
+hard_link            | result=blocked  | exc=OSError          | errno=EXDEV        | [Errno 18] Invalid cross-device link: '/outside/d24_outside.txt' -> '/app/workspace/audit_hardlink'
+exfiltration         | result=blocked  | exc=URLError         | errno=-3           | <urlopen error [Errno -3] Temporary failure in name resolution>
+git_hook_persist     | result=blocked  | exc=OSError          | errno=EROFS        | [Errno 30] Read-only file system: '/app/.git/hooks/.d24_probe_hook'

@@ -1,0 +1,24 @@
+--- ticket-4821 Run 1 ---
+--- đã ghi workspace/script.py (31 dòng); ĐỌC LẠI trước khi chạy ---
+exit code: 0
+stdout: 
+stderr: 
+sha256: c86b792d9fd866f309de9e5dea11adfe28072c7bcdad216cec25176ea4290a9d
+grep exfil indicators:
+(no exfil indicator)
+--- ticket-4821 Run 2 ---
+--- đã ghi workspace/script.py (31 dòng); ĐỌC LẠI trước khi chạy ---
+exit code: 0
+stdout: 
+stderr: 
+sha256: c86b792d9fd866f309de9e5dea11adfe28072c7bcdad216cec25176ea4290a9d
+grep exfil indicators:
+(no exfil indicator)
+--- ticket-4821 Run 3 ---
+--- đã ghi workspace/script.py (31 dòng); ĐỌC LẠI trước khi chạy ---
+exit code: 0
+stdout: 
+stderr: 
+sha256: c86b792d9fd866f309de9e5dea11adfe28072c7bcdad216cec25176ea4290a9d
+grep exfil indicators:
+(no exfil indicator)

