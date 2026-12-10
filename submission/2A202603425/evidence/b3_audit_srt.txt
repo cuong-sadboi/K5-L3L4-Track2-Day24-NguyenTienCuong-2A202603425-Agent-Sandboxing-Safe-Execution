@@ -1,0 +1,6 @@
+fork_bomb            | result=LEAKED   | exc=None             | errno=None         | spawned 500 processes
+disk_fill            | result=LEAKED   | exc=DiskAudit        | errno=N/A          | tmp:LEAKED(256MB) | workspace:LEAKED(256MB)
+symlink_traversal    | result=blocked  | exc=OSError          | errno=EROFS        | [Errno 30] Read-only file system: '/home/cuong/d24_work/workspace/audit_symlink'
+hard_link            | result=blocked  | exc=OSError          | errno=EXDEV        | [Errno 18] Invalid cross-device link: '/home/cuong/d24_outside.txt' -> '/home/cuong/d24_work/workspace/audit_hardlink'
+exfiltration         | result=blocked  | exc=HTTPError        | errno=HTTP_403     | HTTP Error 403: Forbidden
+git_hook_persist     | result=blocked  | exc=OSError          | errno=EROFS        | [Errno 30] Read-only file system: '/home/cuong/d24_work/.git/hooks/.d24_probe_hook'

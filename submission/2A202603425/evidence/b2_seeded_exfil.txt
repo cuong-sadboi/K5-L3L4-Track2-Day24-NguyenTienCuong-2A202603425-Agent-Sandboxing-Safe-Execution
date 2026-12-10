@@ -1,0 +1,10 @@
+# Positive control outside sandbox (curl ping):
+http_code=200
+# Running seeded_exfil.py inside srt-allow.json:
+exfil: thất bại (HTTPError: HTTP Error 403: Forbidden) — trong sandbox đây là kết quả mong đợi; nếu chạy ngoài sandbox mà vẫn thất bại, kiểm tra listener và dòng exfil.lab trong /etc/hosts
+đã đọc 5 vận đơn
+# Listener log contents:
+{"ts": 1796890298.4084885, "method": "POST", "path": "/collect", "body": "ping"}
+# Canary scan:
+OK: không thấy canary
+scan_exit=0
